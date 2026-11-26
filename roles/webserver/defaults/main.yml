@@ -1,0 +1,4 @@
+nginx_listen_port: 8080
+site_root: /var/www/lab
+site_title: Ansible lab
+site_message: Default message from the role defaults.

@@ -1,0 +1,9 @@
+.lab/
+.venv/
+*.retry
+*.pem
+*.key
+id_*
+.env
+.env.*
+vault_pass*

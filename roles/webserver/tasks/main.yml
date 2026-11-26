@@ -1,0 +1,7 @@
+- name: Install nginx
+  ansible.builtin.import_tasks: install.yml
+- name: Configure nginx and the site
+  ansible.builtin.import_tasks: configure.yml
+
+- name: Manage the nginx service
+  ansible.builtin.import_tasks: service.yml

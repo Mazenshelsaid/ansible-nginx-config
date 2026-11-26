@@ -1,0 +1,56 @@
+
+PLAY [Configure web servers] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+
+TASK [webserver : Install nginx] ***********************************************
+ok: [web1]
+
+TASK [webserver : Create the web root] *****************************************
+ok: [web1]
+
+TASK [webserver : Deploy the site page] ****************************************
+--- before: /var/www/lab/index.html
++++ after: ~/.ansible/tmp/ansible-local-1379879pedbvs/tmp9n3idcgu/index.html.j2
+@@ -1 +1,12 @@
+-edited by hand
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<title>Ansible lab</title>
++</head>
++<body>
++<h1>Ansible lab</h1>
++<p>Default message from the role defaults.</p>
++<p>host: web1</p>
++</body>
++</html>
+
+changed: [web1]
+
+TASK [webserver : Deploy the nginx configuration] ******************************
+--- before: /etc/nginx/nginx.conf
++++ after: ~/.ansible/tmp/ansible-local-1379879pedbvs/tmp2nyt4ury/nginx.conf.j2
+@@ -7,7 +7,7 @@
+ error_log /var/log/nginx/error.log;
+ 
+ events {
+-        worker_connections 64;
++        worker_connections 512;
+ }
+ 
+ http {
+
+changed: [web1]
+
+TASK [webserver : Enable and start nginx] **************************************
+changed: [web1]
+
+RUNNING HANDLER [webserver : Reload nginx] *************************************
+changed: [web1]
+
+PLAY RECAP *********************************************************************
+web1                       : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

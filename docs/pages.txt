@@ -1,0 +1,26 @@
+--- http://127.0.0.1:8081/
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ansible lab</title>
+</head>
+<body>
+<h1>Ansible lab</h1>
+<p>Default message from the role defaults.</p>
+<p>host: web1</p>
+</body>
+</html>
+--- http://127.0.0.1:8082/
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ansible lab</title>
+</head>
+<body>
+<h1>Ansible lab</h1>
+<p>This is the second host. Same role, one different variable.</p>
+<p>host: web2</p>
+</body>
+</html>
